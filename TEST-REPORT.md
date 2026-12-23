@@ -30,3 +30,11 @@
 3. Karina push index.html/README/TEST-REPORT（manifest 已備 /tmp/island-paths0）
 4. Settings → Pages → main / root 啟用
 5. 開 https://momentxd-byte.github.io/island-survival/ 截圖 + 實玩驗證，更新本報告
+
+## v1.0.1 修復（2026-12-23 備妥，未推送）
+實玩 v1.0.0（Pages）發現：鏡頭常被樹木/山丘遮擋、星星 0/12 未收集到。
+根因：星星判定為 3D 距離 <1.7，星星高出玩家原點約 1.5，水平有效半徑只剩約 0.8。
+修復：
+- 鏡頭碰撞：房屋/樹/椰子樹/燈塔登記遮擋圓柱，視線被地形或遮擋物擋住時鏡頭快速拉近、離開後緩慢拉遠；出生點與起始鏡頭走廊淨空。
+- 星星判定改水平半徑 2.4（面積約 9 倍）+ 垂直容忍 2.6，並加半透明光柱方便尋找，收集後光柱消失。
+驗證：node --check 語法 PASS；遮擋/淨空/半徑邏輯模擬 PASS；瀏覽器實玩 NOT RUN（推送後再實測，不標 PASS）。
